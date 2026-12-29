@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <h1>Snake</h1>
+        <div class="scoreboard" aria-label="Game scores">
+          <span>Score <strong id="score">0</strong></span>
+          <span>Best <strong id="best-score">0</strong></span>
+        </div>
+      </header>
+
+      <section class="game-area" aria-label="Snake game">
+        <canvas id="game-canvas" width="480" height="480"></canvas>
+        <div id="overlay" class="overlay">
+          <p id="overlay-title">Snake</p>
+          <button id="start-button" type="button">Start Game</button>
+        </div>
+      </section>
+
+      <div class="controls" aria-label="Snake controls">
+        <button class="control control-up" data-direction="up" type="button" aria-label="Move up">▲</button>
+        <button class="control control-left" data-direction="left" type="button" aria-label="Move left">◀</button>
+        <button class="control control-down" data-direction="down" type="button" aria-label="Move down">▼</button>
+        <button class="control control-right" data-direction="right" type="button" aria-label="Move right">▶</button>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

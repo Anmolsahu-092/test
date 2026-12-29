@@ -1,0 +1,151 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #09110d;
+  color: #f4fff8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at top, rgba(47, 133, 77, 0.22), transparent 32rem),
+    #09110d;
+}
+
+.game-shell {
+  width: min(92vw, 520px);
+  padding: 20px;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 18px;
+  color: #aab9af;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.scoreboard strong {
+  display: block;
+  color: #fff;
+  font-size: 1.25rem;
+  text-align: right;
+  letter-spacing: 0;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #31533d;
+  border-radius: 18px;
+  background: #101912;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: rgba(9, 17, 13, 0.78);
+  backdrop-filter: blur(4px);
+  transition: opacity 180ms ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay p {
+  margin: 0;
+  font-size: clamp(2rem, 10vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.overlay button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  background: #77dc90;
+  color: #09110d;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(2, 52px);
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.control {
+  border: 1px solid #31533d;
+  border-radius: 12px;
+  background: #15251b;
+  color: #dfffe7;
+  font-size: 1.1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.control:active {
+  background: #2a5037;
+  transform: translateY(1px);
+}
+
+.control-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.control-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.control-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.control-right {
+  grid-column: 3;
+  grid-row: 2;
+}
